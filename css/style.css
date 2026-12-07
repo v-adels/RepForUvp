@@ -1,182 +1,229 @@
-:root {
-  --color-dark: #252E28;
-  --color-text: #2C3530;
-  --color-bg: #FFFFFF;
-  --font-main: 'Inter', sans-serif;
+@font-face {
+    font-family: 'NeueMachina';
+    src: url('../font/NeueMachina-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@font-face {
+    font-family: 'NeueMachina';
+    src: url('../font/NeueMachina-Ultrabold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
-
-body {
-  font-family: var(--font-main);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  line-height: 1.5;
+@font-face {
+    font-family: 'Inter';
+    src: url('../font/Inter-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
 }
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Шапка */
 .header {
-  padding: 20px 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 100px;  
+  box-sizing: border-box;
+  z-index: 10;
 }
-
 .header__container {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-
 .logo {
-  text-decoration: none;
-  font-size: 20px;
-  color: var(--color-dark);
-  letter-spacing: -0.02em;
-}
-
-.logo__bold {
+  font-family: 'NeueMachina', sans-serif;
   font-weight: 700;
+  text-decoration: none;
+  font-size: 32px;
+  color: #182818;
+  letter-spacing: -0.06em;
+  
 }
-
-.logo__light {
-  font-weight: 400;
-}
-
 .nav__list {
   display: flex;
   list-style: none;
-  gap: 32px;
+  gap: 45px;
 }
 
 .nav__link {
+  font-family: 'Inter', sans-serif;
   text-decoration: none;
-  color: var(--color-text);
-  font-size: 15px;
-  font-weight: 400;
-  transition: opacity 0.2s ease;
+  color: #040404;
+  font-size: 24px;
+  font-weight: 300;
+  transition: background-color 0.2s ease;
 }
 
 .nav__link:hover {
   opacity: 0.7;
 }
-
 .btn-book {
+  font-family: 'Inter', sans-serif;
   display: inline-block;
-  background-color: var(--color-dark);
+  background-color: #182818;
   color: #FFFFFF;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 300;
   padding: 10px 22px;
-  border-radius: 6px;
+  border-radius: 10px;
   transition: background-color 0.2s ease;
 }
 
 .btn-book:hover {
   background-color: #171D19;
 }
-
-/* Главный баннер */
-.hero__banner {
+.hero {
   position: relative;
+  background-image: url("../img/gora.png");
+  background-size: cover;       
+  background-position: center top;
+  background-repeat: no-repeat;
+  min-height: 850px;               
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.container {
   width: 100%;
-  height: 580px;
-  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero__banner {
+  width: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding-top: 70px;
+  align-items: center;
+  padding-top: 10px;       
 }
-
-.hero__bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 1;
-}
-
 .hero__content {
   position: relative;
   z-index: 2;
   text-align: center;
 }
-
 .hero__title {
-  color: var(--color-dark);
+  color: #182818;
   display: flex;
   flex-direction: column;
   align-items: center;
   line-height: 0.88;
 }
-
 .hero__title-top {
-  font-size: 128px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-family: 'NeueMachina', sans-serif;
+  font-size: 200px;
+  font-weight: 700;
+  letter-spacing: -0.06em;
 }
 
 .hero__title-bottom {
-  font-size: 124px;
+  font-family: 'NeueMachina', sans-serif;
+  font-size: 200px;
   font-weight: 300;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.06em;
 }
-
-/* Текстовый блок */
 .intro {
-  padding: 64px 0 80px;
+  padding: 100px 0 80px;
   text-align: center;
 }
-
-.intro__container {
-  max-width: 780px;
-}
-
 .intro__title {
-  font-size: 28px;
-  font-weight: 500;
-  color: var(--color-dark);
-  letter-spacing: -0.01em;
+  font-family: 'NeueMachina', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #182818;
+  letter-spacing: -0.06em;
   margin-bottom: 20px;
   text-transform: uppercase;
 }
 
 .intro__text {
-  font-size: 16px;
-  font-weight: 400;
-  color: #3D4641;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 300;
+  color: #000;
   line-height: 1.6;
-  max-width: 620px;
+  max-width: 780px;
   margin: 0 auto;
 }
-
-/* Адаптивность */
-@media (max-width: 900px) {
-  .nav {
-    display: none;
-  }
-
-  .hero__banner {
-    height: 440px;
-    padding-top: 50px;
-  }
-
-  .hero__title-top,
-  .hero__title-bottom {
-    font-size: 76px;
-  }
-
-  .intro__title {
-    font-size: 22px;
-  }
+/*блок навравления*/
+.directions {
+  background: #FFFFFF;
+  /*padding: 5px 100px;*/
 }
+.section-title{
+  font-family: 'NeueMachina', sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: #182818;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+  padding-left: 100px;
+}
+.fonblok{
+  background-color: #182818;
+}
+.directions-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 100px;
+}
+.direction-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.card-h{
+  height: 350px;
+  background-image: url("../img/hatha.jpg");     
+  background-position: center top;
+  background-repeat: no-repeat;              
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 60px;
+}
+.card-v{
+  height: 350px;
+  background-image: url("../img/vinyasa.jpg");     
+  background-position: center top;
+  background-repeat: no-repeat;              
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 60px;
+}
+.card-a{
+  height: 350px;
+  background-image: url("../img/ashtanga.jpg");     
+  background-position: center top;
+  background-repeat: no-repeat;              
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 60px;
+}
+.directions-title{
+  font-family: 'NeueMachina', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #182818;
+  letter-spacing: -0.06em;
+  margin-bottom: 13px;
+  margin-top: 1px;
+  text-align: center;
+}
+.dir-text{
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: #000000;
+  letter-spacing: -0.06em;
+  text-align: center;
+  padding: 0px 24px;
+}
+
